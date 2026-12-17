@@ -96,9 +96,7 @@ jobs:
         working-directory: pyvista
         env:
           PYVISTA_DATA: ${{ github.workspace }}/pyvista-data
-          # Sphinx already runs one process per CPU, so keep Mesa from adding threads to each.
-          LP_NUM_THREADS: "1"
-        run: tox run -e docs-build -x testenv.passenv+=LP_NUM_THREADS
+        run: tox run -e docs-build
 
       - name: Dump Sphinx warnings and errors
         if: always()
