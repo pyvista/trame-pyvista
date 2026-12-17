@@ -96,7 +96,9 @@ jobs:
         working-directory: pyvista
         env:
           PYVISTA_DATA: ${{ github.workspace }}/pyvista-data
-        run: tox run -e docs-build
+          # Sphinx already runs one process per CPU, so keep Mesa from adding threads to each.
+          LP_NUM_THREADS: "1"
+        run: tox run -e docs-build -x testenv.passenv+=LP_NUM_THREADS
 
       - name: Dump Sphinx warnings and errors
         if: always()
@@ -113,4 +115,7 @@ jobs:
       - name: Test Documentation Images
         if: ${{ !cancelled() }}
         working-directory: pyvista
+        env:
+          # `-n auto` counts physical cores, which is half of the runner's CPUs.
+          PYTEST_XDIST_AUTO_NUM_WORKERS: "4"
         run: tox r -e docs-test-images
