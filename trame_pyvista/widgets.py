@@ -42,17 +42,6 @@ CLOSED_PLOTTER_ERROR = (
     'Do not call `show()` for the plotter before passing to trame.'
 )
 
-MISSING_WASM = (
-    'The widget PyVistaWasmLocalView can only be used if trame-vtklocal is installed. '
-    'To install trame-vtklocal you should run "pip install trame-pyvista[wasm]". '
-    'WASM needs VTK >= 9.7.'
-)
-
-MISSING_RCA = (
-    'The widget PyVistaRCAView can only be used if trame-rca is installed. '
-    'To install trame-rca you should run "pip install trame-pyvista[rca]".'
-)
-
 
 def get_server(*args, **kwargs):  # numpydoc ignore=RT01
     """Override trame's get_server.
