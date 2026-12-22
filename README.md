@@ -28,11 +28,14 @@ The notebook widgets are [anywidgets](https://anywidget.dev). When the
 Jupyter server runs in a separate environment from the kernel (JupyterHub,
 `nb_conda_kernels`), install `anywidget` in the server environment too.
 
-For [marimo](https://marimo.io):
+For [marimo](https://marimo.io), 0.23.14 or newer:
 
 ```bash
 pip install "trame-pyvista[marimo]"
 ```
+
+The `jupyter` and `marimo` extras install what the notebook widgets need, not
+Jupyter or marimo themselves.
 
 ## What you get
 
