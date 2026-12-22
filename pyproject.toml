@@ -15,6 +15,7 @@ classifiers = [
   'Programming Language :: Python :: 3.12',
   'Programming Language :: Python :: 3.13',
   'Programming Language :: Python :: 3.14',
+  'Programming Language :: Python :: 3.15',
   'Topic :: Scientific/Engineering :: Visualization',
 ]
 dependencies = [ # trame bounds: trame-floor and test CI jobs pass
@@ -68,7 +69,6 @@ test = [
   'ipywidgets',
   'marimo>=0.23.14',
   'nest-asyncio2',
-  'numpy<2.5', # noisy shape deprecations until VTK 9.7
   'pytest-cov>=7.0',
   'pytest>=8.0',
   'trame-pyvista[sphinx]',
