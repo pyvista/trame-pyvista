@@ -45,7 +45,7 @@ jupyter = [
   'jupyter-server-proxy',
   'nest-asyncio2',
 ]
-marimo = ['anywidget>=0.9', 'marimo>=0.23.14', 'nest-asyncio2']
+marimo = ['anywidget>=0.9', 'nest-asyncio2']
 sphinx = ['docutils', 'sphinx']
 
 dev = [

@@ -28,11 +28,14 @@ The notebook widgets are [anywidgets](https://anywidget.dev). When the
 Jupyter server runs in a separate environment from the kernel (JupyterHub,
 `nb_conda_kernels`), install `anywidget` in the server environment too.
 
-For [marimo](https://marimo.io):
+For [marimo](https://marimo.io), 0.23.14 or newer:
 
 ```bash
-pip install "trame-pyvista[marimo]"
+pip install marimo "trame-pyvista[marimo]"
 ```
+
+The `jupyter` and `marimo` extras install what the notebook widgets need, not
+Jupyter or marimo themselves.
 
 ## What you get
 
@@ -40,7 +43,7 @@ pip install "trame-pyvista[marimo]"
   with PyVista via the `pyvista.jupyter_backends` entry-point group, so
   `pv.set_jupyter_backend('trame')` works once `trame-pyvista` is
   installed.
-- **marimo**: with PyVista 0.50 or newer (`pip install "pyvista[marimo]"`),
+- **marimo**: with PyVista 0.50 or newer (`pip install marimo "pyvista[marimo]"`),
   `pl.show()` and `mesh.plot()` render inline and `jupyter_backend` or
   `pv.set_jupyter_backend` picks the backend, as in Jupyter. With older
   PyVista, end a cell with `pl.trame.show(mode=...)` instead. `html` works
