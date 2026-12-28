@@ -51,7 +51,7 @@ class TrameComponent:
             return buffer
 
         path = Path(filename)
-        if path.suffix != '.html':
+        if path.suffix.lower() != '.html':
             path = path.with_suffix('.html')
         with path.open('w', encoding='utf-8') as fh:
             fh.write(buffer.read())
