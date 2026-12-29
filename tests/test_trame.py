@@ -1036,6 +1036,15 @@ def test_view_export_html(view_cls):
     view.update_image()
 
 
+def test_component_export_html_keeps_uppercase_suffix(tmp_path):
+    """An uppercase ``.HTML`` extension is kept as given."""
+    pl = pv.Plotter()
+    pl.add_mesh(pv.Sphere())
+    pl.trame.export_html(tmp_path / 'scene.HTML')
+
+    assert [path.name for path in tmp_path.iterdir()] == ['scene.HTML']
+
+
 def test_component_export_html_adds_suffix(tmp_path):
     pl = pv.Plotter()
     pl.add_mesh(pv.Sphere())
